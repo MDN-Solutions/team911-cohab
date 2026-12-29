@@ -1,0 +1,14 @@
+---
+/** Abertura das páginas internas: bloco preto com a ponta cortada das barras do logo. */
+interface Props { titulo: string }
+---
+<section class="abre preta">
+  <div><h1>{Astro.props.titulo}</h1><div class="lide"><slot /></div></div>
+</section>
+<style>
+  .abre{padding:clamp(44px,6vw,88px) var(--lado) clamp(52px,7vw,104px);position:relative}
+  .abre::after{content:"";position:absolute;right:0;bottom:-1px;width:min(46vw,640px);height:clamp(26px,3.4vw,46px);background:var(--vermelho);clip-path:polygon(calc(var(--h)*.62) 0,100% 0,100% 100%,0 100%);--h:clamp(26px,3.4vw,46px)}
+  .abre>div{display:grid;gap:24px}
+  h1{max-width:14ch}
+  .lide{display:grid;gap:22px;max-width:56ch}
+</style>

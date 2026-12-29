@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import ordem from '../conteudo/pessoas.json';
+import ordemRes from '../conteudo/resultados.json';
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Onde from '../components/Onde.astro';
+import Fonte from '../components/Fonte.astro';
+import Pendente from '../components/Pendente.astro';
+import Arte from '../components/Arte.astro';
+import Resultados from '../components/Resultados.astro';
+import { visivel, PREVIA, naOrdem } from '../lib/site';
+import faixa from '../imagens/faixa.webp';
+const pessoas = (await getCollection('pessoas')).filter(visivel).sort(naOrdem(ordem));
+const eldeson = pessoas.find((p) => p.id === 'eldeson')!.data;
+const outros = pessoas.filter((p) => p.id !== 'eldeson').map((p) => p.data);
+const todos = (await getCollection('resultados')).filter(visivel).sort(naOrdem(ordemRes)).map((r) => r.data);
+const dele = todos.filter((r) => r.pessoa === eldeson.nome && r.status === 'publicado');
+const atletas = [...new Set(todos.filter((r) => r.pessoa !== eldeson.nome).map((r) => r.pessoa))].map((n) => ({ nome: n, itens: todos.filter((r) => r.pessoa === n) }));
+---
+<Base titulo="Equipe, professor Eldeson Santino e resultados | TEAM911" descricao="Eldeson Santino, faixa-preta e professor da Cohab 911: os resultados oficiais em etapas internacionais da IBJJF e o World Pro 2026.">
+  <Cabeca titulo="Quem puxa o treino">
+    <p>Resultado individual aparece com o nome de quem lutou, a categoria e a fonte.</p>
+  </Cabeca>
+  <section class="prof">
+    <Arte class="prof-img" src={faixa} alt="Faixa-preta de jiu-jitsu enrolada, com a ponta vermelha, sobre o tatame branco" larguras={[520, 780, 1040]} sizes="(max-width: 860px) 100vw, 42vw" prioridade />
+    <div class="prof-texto">
+      <h2>Eldeson Santino</h2>
+      <p class="lide">Professor da Cohab 911 no cadastro oficial da Nova União e faixa-preta. No Instagram, é o <a href="https://www.instagram.com/cirilobjj/" target="_blank" rel="noopener">Cirilo<span class="so-leitor"> (abre em nova aba)</span></a>.</p>
+      <p>Foi ele quem escreveu “A caminhada continua”, em 2018, no registro mais antigo que encontramos da Cohab 911. É ele também quem a MXA Sports apresentou, em 2023, como líder do projeto social da equipe, e quem anunciou o espaço novo, em agosto de 2026.</p>
+      <Fonte href={eldeson.fonte} nome="diretório da Nova União" />
+      <Pendente><p>{eldeson.pergunta} O melhor texto aqui é o dele, em primeira pessoa.</p></Pendente>
+    </div>
+  </section>
+  <section class="faixa preta duas">
+    <div><h2>Cinco pódios na IBJJF</h2><p class="lide">De novembro de 2024 a novembro de 2025, sempre no adulto faixa-preta, pela Nova União. Conferido no site da IBJJF em dezembro de 2026.</p></div>
+    <Resultados itens={dele} quem={eldeson.nome} />
+  </section>
+  <section class="faixa duas">
+    <h2>No World Pro, em Abu Dhabi</h2>
+    <div class="corpo">
+      <p class="lide">Em novembro de 2026, a Nova União Pernambuco anunciou Eldeson entre seus cinco representantes no World Pro, disputado nos Emirados Árabes.</p>
+      <Fonte href="https://www.instagram.com/novauniaope/p/DfdHYCsNZhR/" nome="Instagram da Nova União Pernambuco" />
+      <Pendente><p>Como foi a participação dele? O site só diz o que foi anunciado antes do campeonato.</p></Pendente>
+    </div>
+  </section>
+  {PREVIA && (
+    <section class="faixa lona so-previa">
+      <div class="cabeca"><h2>Quem mais aparece</h2><p class="lide">Pessoas ligadas à equipe nas publicações. Nome, função e resultado só vão ao ar com o aval de cada uma.</p></div>
+      <div class="pessoas">
+        {outros.filter((p) => p.status === 'pendente').map((p) => (
+          <Pendente rotulo="Falta autorização">
+            <h3>{p.nome}</h3><p><b>{p.papel}.</b> {p.texto}</p><p>{p.pergunta}</p>
+            <Fonte href={p.fonte} nome={p.arroba} prefixo="Instagram:" />
+          </Pendente>
+        ))}
+      </div>
+      {atletas.map((a) => (
+        <Pendente rotulo="Relato do atleta, a conferir" class="atleta"><h3>{a.nome}</h3><Resultados itens={a.itens} quem={a.nome} /></Pendente>
+      ))}
+    </section>
+  )}
+  {outros.some((p) => p.status === 'publicado') && (
+    <section class="faixa lona">
+      <div class="cabeca"><h2>Professores</h2></div>
+      <div class="pessoas">{outros.filter((p) => p.status === 'publicado').map((p) => <article><h3>{p.nome}</h3><p><b>{p.papel}.</b> {p.texto}</p><Fonte href={p.fonte} nome={p.arroba} prefixo="Instagram:" /></article>)}</div>
+    </section>
+  )}
+  <Onde />
+</Base>
+<style>
+  .prof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .prof :global(.prof-img img){width:100%;height:100%;object-fit:cover;object-position:0 50%}
+  .prof-texto{display:grid;gap:22px;align-content:center;justify-items:start;padding:var(--respiro) var(--lado) var(--respiro) clamp(32px,5vw,80px)}
+  .prof-texto .pendente{margin-top:20px}
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px clamp(32px,6vw,96px);align-items:start}
+  .duas h2{font-size:clamp(2.7rem,5vw,4.4rem)}
+  .duas h2+.lide{margin-top:20px}
+  .corpo{display:grid;gap:18px;justify-items:start}
+  .corpo .pendente{margin-top:18px}
+  .pessoas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 28px}
+  h3{margin-bottom:10px;font-size:2.2rem}
+  .pessoas .fonte{margin-top:12px}
+  .lona :global(.atleta){margin-top:44px}
+  @media (max-width:860px){.prof,.duas{grid-template-columns:minmax(0,1fr)}.prof :global(.prof-img img){aspect-ratio:1;height:auto}.prof-texto{padding:44px var(--lado) var(--respiro)}}
+</style>

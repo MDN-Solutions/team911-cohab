@@ -1,0 +1,21 @@
+---
+/** Fecho de todas as páginas: onde fica e como falar. */
+import { site } from '../lib/site';
+import Whats from './Whats.astro';
+interface Props { titulo?: string; mensagem?: string }
+const { titulo = 'Vem treinar', mensagem } = Astro.props;
+---
+<section class="faixa vermelha onde">
+  <h2>{titulo}</h2>
+  <div>
+    <p class="rua">{site.endereco.rua}<br />{site.endereco.bairro}, {site.cidade}, {site.estado}</p>
+    <p class="acoes"><Whats class="negro" mensagem={mensagem} /><a class="link" href={site.endereco.mapa} target="_blank" rel="noopener">Abrir no mapa<span class="so-leitor"> (nova aba)</span></a></p>
+  </div>
+</section>
+<style>
+  .onde{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px clamp(40px,8vw,130px);align-items:end}
+  h2{font-size:clamp(4.2rem,12vw,10.5rem);line-height:.82}
+  .onde>div{display:grid;gap:22px}
+  .rua{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.4;font-weight:600}
+  @media (max-width:820px){.onde{grid-template-columns:minmax(0,1fr)}}
+</style>

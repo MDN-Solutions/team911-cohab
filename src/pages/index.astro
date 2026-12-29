@@ -1,0 +1,164 @@
+---
+import { getCollection } from 'astro:content';
+import ordemMod from '../conteudo/modalidades.json';
+import ordemRes from '../conteudo/resultados.json';
+import Base from '../layouts/Base.astro';
+import Arte from '../components/Arte.astro';
+import Grade from '../components/Grade.astro';
+import Onde from '../components/Onde.astro';
+import Resultados from '../components/Resultados.astro';
+import Whats from '../components/Whats.astro';
+import Fonte from '../components/Fonte.astro';
+import { site, visivel, naOrdem, encontros, dataPt } from '../lib/site';
+import hero from '../imagens/hero.webp';
+import heroM from '../imagens/hero-m.webp';
+import lema from '../imagens/lema.webp';
+import faixa from '../imagens/faixa.webp';
+import faixas from '../imagens/faixas.webp';
+const turmas = (await getCollection('turmas')).filter(visivel).map((t) => t.data);
+const modalidades = (await getCollection('modalidades')).sort(naOrdem(ordemMod)).map((m) => {
+  const e = encontros(turmas.filter((t) => t.modalidade === m.id));
+  return { id: m.id, ...m.data, quando: e.length > 4 ? 'De segunda a sexta, de manhã e à noite' : e.map((x) => x.quando[0].toUpperCase() + x.quando.slice(1)).join('. ') };
+});
+const ouros = (await getCollection('resultados')).sort(naOrdem(ordemRes)).map((r) => r.data).filter((r) => r.status === 'publicado' && r.colocacao === 1);
+const idades = [
+  ['Ninja', '3 a 6 anos', 'Terça e quinta, 17h30'],
+  ['Kids', '7 a 11 anos', 'Terça e quinta, 18h15'],
+  ['Juvenil', '12 a 17 anos', 'Segunda e quarta, 18h'],
+];
+---
+<Base titulo="TEAM911 | Jiu-jitsu, boxe, muay thai e MMA em Olinda" descricao="All for a Dream. A TEAM911, a COHAB 911, treina em Guadalupe, Olinda, desde 2015. Veja a grade de segunda a sexta e chame no WhatsApp.">
+  <section class="hero">
+    <Arte class="hero-img" src={hero} celular={heroM} alt="" larguras={[900, 1400, 2000]} prioridade />
+    <div class="hero-conteudo">
+      <h1><span class="so-leitor">TEAM911: All for a Dream</span><Arte class="lema" src={lema} alt="" larguras={[420, 640, 1000]} sizes="(max-width: 760px) 84vw, 44vw" prioridade qualidade={60} /></h1>
+      <div class="hero-texto">
+        <p>Jiu-jitsu, boxe, wrestling, MMA, judô e muay thai. Em {site.cidade}, desde {site.inicio}.</p>
+        <p class="acoes"><Whats /><a class="link" href="#horarios">Ver os horários</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ontem" aria-label="A história em uma frase">
+    <blockquote cite="https://www.instagram.com/p/DcHFR0oHTAT/">
+      <p class="antes titulo"><span class="so-leitor">“</span>Ontem era um tatame na quadra,</p>
+      <p class="depois titulo">hoje temos um espaço que dispensa comentários!<span class="so-leitor">”</span></p>
+    </blockquote>
+    <div class="assina">
+      <p>Eldeson Santino, na inauguração do espaço novo, em agosto de 2026. <a href="https://www.instagram.com/p/DcHFR0oHTAT/" target="_blank" rel="noopener">Ver a publicação<span class="so-leitor"> (abre em nova aba)</span></a></p>
+      <a class="botao negro" href="/historia/">Ler a história</a>
+    </div>
+  </section>
+
+  <section class="faixa lona" id="horarios">
+    <div class="cabeca">
+      <h2>{turmas.length} treinos por semana</h2>
+      <p class="lide">Grade publicada pela equipe em {dataPt(site.grade.publicadaEm)}. Antes da primeira aula, confirme no WhatsApp.</p>
+    </div>
+    <Grade />
+  </section>
+
+  <section class="faixa">
+    <div class="cabeca"><h2>Escolha sua luta</h2></div>
+    <ul class="lutas">
+      {modalidades.map((m) => (
+        <li><a href={`/modalidades/#${m.id}`}><b class="titulo">{m.nome}</b><span class="resumo">{m.resumo}</span><span class="quando">{m.quando}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prof preta">
+    <Arte class="prof-img" src={faixa} alt="Faixa-preta de jiu-jitsu enrolada, com a ponta vermelha, sobre o tatame branco" larguras={[520, 780, 1040]} sizes="(max-width: 860px) 100vw, 42vw" />
+    <div class="prof-texto">
+      <h2>Eldeson Santino</h2>
+      <p class="lide">Faixa-preta, professor da Cohab 911 no cadastro da Nova União. Entre novembro de 2024 e novembro de 2025, venceu quatro disputas em etapas internacionais da IBJJF.</p>
+      <Resultados itens={ouros} quem="Eldeson Santino" />
+      <p class="acoes"><a class="botao" href="/equipe/">Conhecer o professor</a></p>
+    </div>
+  </section>
+
+  <section class="faixa kids">
+    <div class="cabeca">
+      <h2>Tem turma a partir dos 3 anos</h2>
+      <p class="lide">São três turmas de jiu-jitsu por idade e, na sexta às 18h, um open mat para todas elas.</p>
+    </div>
+    <Arte class="kids-img" src={faixas} alt="Cinco faixas de jiu-jitsu infantil enroladas em fila: branca, cinza, amarela, laranja e verde" larguras={[640, 1100, 1600]} sizes="(max-width: 1320px) 100vw, 1280px" />
+    <ul class="idades">
+      {idades.map(([n, i, q]) => <li><h3>{n}</h3><p><b>{i}</b><br />{q}</p></li>)}
+    </ul>
+    <div class="social">
+      <h3>E tem um projeto social</h3>
+      <p>Em 2023, a venda de uma rashguard da Cohab 911 ajudou o projeto liderado por Eldeson.</p>
+      <a class="link" href="/projeto-social/">Conhecer o projeto</a>
+    </div>
+  </section>
+
+  <section class="faixa preta familia">
+    <blockquote><p class="titulo">Mais que uma academia, <span>uma família</span></p></blockquote>
+    <Fonte href={site.instagram} nome="Instagram da TEAM911" prefixo="A equipe, por ela mesma, no" />
+  </section>
+  <Onde />
+</Base>
+
+<style>
+  .hero{position:relative;display:grid;background:#000;isolation:isolate}
+  .hero>:global(*){grid-area:1/1}
+  .hero :global(.hero-img){position:absolute;inset:0;z-index:-1}
+  .hero :global(.hero-img img){width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+  /* clareia o chão sob o texto, sem lavar o símbolo */
+  .hero::after{content:"";position:absolute;inset:auto 0 0;height:52%;z-index:-1;background:radial-gradient(ellipse 58% 100% at 0 100%,rgb(255 255 255/.94),rgb(255 255 255/.8) 62%,rgb(255 255 255/0))}
+  .hero-conteudo{display:grid;grid-template-rows:1fr auto;min-height:clamp(560px,calc(100svh - 76px),1000px);padding:clamp(20px,3vw,40px) var(--lado) clamp(32px,4.6vw,64px)}
+  h1{line-height:0}
+  .hero :global(.lema img){width:min(46vw,640px,78svh);height:auto}
+  .hero-texto{display:grid;gap:20px;max-width:29rem;font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.45;font-weight:600}
+  @media (max-width:1100px) and (orientation:portrait){.hero :global(.hero-img img){object-position:97% 100%}.hero :global(.lema img){width:min(66vw,640px)}.hero-texto{max-width:16rem}}
+  @media (max-width:760px){
+    .hero :global(.hero-img img){object-position:50% 100%}.hero::after{display:none}
+    .hero-conteudo{min-height:max(calc(100svh - 76px),620px);padding-top:14px}
+    .hero :global(.lema img){width:min(84vw,54svh);margin-inline:auto}
+    .hero-texto{max-width:29rem;font-size:1.125rem}
+  }
+  @media (max-width:380px){.hero-conteudo{padding-bottom:16px}.hero-texto{gap:14px}}
+
+  .ontem{position:relative;background:#fff}
+  blockquote{margin:0}
+  .ontem blockquote{display:grid;grid-template-columns:1fr 1fr;--v:clamp(60px,9vw,150px)}
+  .ontem .titulo{max-width:none;display:grid;align-content:center;min-height:clamp(300px,36vw,520px);font-size:clamp(2.9rem,6vw,5.6rem);line-height:1.03}
+  .antes{padding:48px calc(var(--v) + 4vw) 48px var(--lado);margin-right:calc(var(--v)*-.5);background:#000;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - var(--v)) 100%,0 100%)}
+  .depois{padding:48px var(--lado) 48px clamp(40px,5.5vw,90px)}
+  .assina{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding:26px var(--lado);border-top:1px solid #000}
+  @media (max-width:760px){
+    .ontem blockquote{grid-template-columns:1fr}
+    .ontem .titulo{min-height:0;font-size:clamp(3.4rem,16.5vw,5rem)}
+    .antes{margin:0;padding:52px var(--lado) 92px;clip-path:polygon(0 0,100% 0,100% calc(100% - 58px),0 100%)}
+    .depois{padding:26px var(--lado) 48px}
+  }
+
+  .lutas{border-top:3px solid #000}
+  .lutas li{border-bottom:1px solid #000}
+  .lutas a{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.1fr);gap:4px clamp(20px,3vw,48px);align-items:center;padding:18px 56px 16px 0;text-decoration:none;transition:padding .15s;clip-path:polygon(0 0,100% 0,calc(100% - 44px) 100%,0 100%)}
+  .lutas b{font-size:clamp(2.7rem,5.4vw,4.6rem);line-height:.9}
+  .lutas li:first-child b{font-size:clamp(3.8rem,9.4vw,8.4rem);line-height:.86}
+  .resumo{font-weight:600}
+  .quando{color:var(--cinza)}
+  .lutas a:hover,.lutas a:focus-visible{background:var(--vermelho);color:#fff;padding-left:22px}
+  .lutas a:focus-visible{outline:3px solid #000;outline-offset:-6px}
+  .lutas a:is(:hover,:focus-visible) .quando{color:#fff}
+  @media (max-width:760px){.lutas a{grid-template-columns:minmax(0,1fr);padding:18px 28px 18px 0}.lutas b{margin-bottom:6px}}
+
+  .prof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .prof :global(.prof-img img){width:100%;height:100%;object-fit:cover;object-position:0 50%}
+  .prof-texto{display:grid;gap:26px;align-content:center;padding:var(--respiro) var(--lado) var(--respiro) clamp(32px,5vw,80px)}
+  .prof-texto .acoes{margin-top:10px}
+  @media (max-width:860px){.prof{grid-template-columns:minmax(0,1fr)}.prof :global(.prof-img img){aspect-ratio:1;height:auto}.prof-texto{padding:48px var(--lado) var(--respiro)}}
+
+  .kids :global(.kids-img img){width:100%;aspect-ratio:2;object-fit:cover}
+  .idades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+  .idades h3{font-size:clamp(2.4rem,4vw,3.4rem);margin-bottom:8px}
+  .social{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 40px;align-items:center;margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:3px solid #000}
+  @media (max-width:760px){.idades,.social{grid-template-columns:minmax(0,1fr)}.kids :global(.kids-img img){aspect-ratio:16/9}}
+
+  .familia{display:grid;gap:26px}
+  .familia span{display:block}
+  .familia .titulo{max-width:none;font-size:clamp(3.7rem,11.4vw,11rem);line-height:1}
+</style>

@@ -1,0 +1,68 @@
+---
+/** A semana inteira. No computador, cinco colunas; no celular, um dia por vez, aberto no dia de hoje. */
+import { getCollection } from 'astro:content';
+import ordemMod from '../conteudo/modalidades.json';
+import { dias, hora, visivel } from '../lib/site';
+const nomes = Object.fromEntries(ordemMod.map((m) => [m.id, m.nome]));
+const turmas = (await getCollection('turmas')).filter(visivel).map((t) => t.data);
+const semana = dias.map(([id, nome]) => ({ id, nome, aulas: turmas.filter((t) => t.dia === id).sort((a, b) => a.inicio.localeCompare(b.inicio)) })).filter((d) => d.aulas.length);
+---
+<div class="grade" data-grade>
+  <div class="abas" role="group" aria-label="Escolha o dia">
+    {semana.map((d, i) => <button type="button" data-dia={d.id} aria-pressed={i === 0 ? 'true' : 'false'}>{d.nome.slice(0, 3)}<span class="so-leitor">{d.nome.slice(3)}</span></button>)}
+  </div>
+  <div class="dias">
+    {semana.map((d, i) => (
+      <section class:list={['dia', { ativo: i === 0 }]} data-dia={d.id} aria-label={d.nome}>
+        <h3>{d.nome}<span class="hoje" hidden>hoje</span></h3>
+        <ul>
+          {d.aulas.map((a) => (
+            <li><time class="titulo" datetime={a.inicio}>{hora(a.inicio)}</time><p><b>{nomes[a.modalidade]}</b>{(a.turma || a.de) && <span>{a.turma}{a.de && `, ${a.de} a ${a.ate} anos`}</span>}</p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+<script>
+  const ids = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+  const hoje = ids[new Date().getDay()];
+  document.querySelectorAll<HTMLElement>('[data-grade]').forEach((g) => {
+    const abas = [...g.querySelectorAll<HTMLButtonElement>('.abas button')], ds = [...g.querySelectorAll<HTMLElement>('.dia')];
+    const abrir = (id?: string) => {
+      abas.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dia === id)));
+      ds.forEach((d) => d.classList.toggle('ativo', d.dataset.dia === id));
+    };
+    abas.forEach((b) => b.addEventListener('click', () => abrir(b.dataset.dia)));
+    const h = ds.find((d) => d.dataset.dia === hoje);
+    if (h) { h.classList.add('e-hoje'); h.querySelector<HTMLElement>('.hoje')!.hidden = false; abrir(hoje); }
+    g.classList.add('pronta');
+  });
+</script>
+<style>
+  .dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(12px,1.6vw,24px)}
+  .abas{display:none}
+  h3{display:flex;align-items:center;justify-content:space-between;padding:13px 26px 11px 14px;background:var(--preto);color:#fff;font-size:1.65rem;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+  .hoje{font:700 .9375rem/1 var(--texto);text-transform:none}
+  .hoje[hidden]{display:none}
+  .e-hoje h3{background:var(--vermelho)}
+  li{display:grid;gap:2px;min-height:112px;align-content:start;padding:14px 0 14px 14px;border-bottom:1px solid #c9c9cc}
+  time{font-size:2.05rem;line-height:1;text-transform:none}
+  .e-hoje time{color:var(--vermelho)}
+  p{line-height:1.35}
+  b{display:block}
+  span{color:var(--cinza)}
+  h3 span{color:inherit}
+  @media (max-width:900px){
+    .dias{grid-template-columns:minmax(0,1fr);gap:36px}
+    li{grid-template-columns:7.2rem 1fr;align-items:center;min-height:74px;padding-left:0}
+    .pronta .dias{gap:0}
+    .pronta .dia:not(.ativo){display:none}
+    .pronta .abas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:12px}
+    .pronta h3{background:none!important;color:inherit;padding:14px 0 6px;font-size:2.1rem;clip-path:none}
+    .pronta .hoje{color:var(--vermelho);font-size:1.0625rem}
+    .abas button{min-height:52px;padding:0 10px 0 0;border:0;background:#e4e4e4;color:#000;font:800 1.3rem/1 var(--titulo);font-stretch:62%;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+    .abas button[aria-pressed=true]{background:var(--vermelho);color:#fff}
+    .abas button:focus-visible{outline-offset:-5px;outline-color:#000}
+  }
+</style>

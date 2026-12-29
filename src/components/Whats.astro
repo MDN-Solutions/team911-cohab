@@ -1,0 +1,6 @@
+---
+import { whats } from '../lib/site';
+interface Props { texto?: string; mensagem?: string; class?: string }
+const { texto = 'Chamar no WhatsApp', mensagem = 'Oi! Vi o site da TEAM911 e queria saber sobre as aulas.', class: classe } = Astro.props;
+---
+<a class:list={['botao', classe]} href={whats(mensagem)} target="_blank" rel="noopener">{texto}<span class="so-leitor"> (abre em nova aba)</span></a>

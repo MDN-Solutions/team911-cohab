@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import ordemModalidades from '../conteudo/modalidades.json';
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Pendente from '../components/Pendente.astro';
+import Marca from '../components/Marca.astro';
+import { site, naOrdem, whats } from '../lib/site';
+const modalidades = (await getCollection('modalidades')).sort(naOrdem(ordemModalidades));
+const inicial = 'Oi! Vi o site da TEAM911 e queria saber sobre as aulas. Nunca treinei. Quais são os horários e como faço para começar?';
+---
+<Base titulo="Contato, endereço e WhatsApp | TEAM911 em Olinda" descricao="A TEAM911 fica na Avenida Joaquim Nabuco, 1386, em Guadalupe, Olinda. Monte sua mensagem e fale com a equipe pelo WhatsApp (81) 99302-2709.">
+  <Cabeca titulo="Chama a equipe">
+    <p>Diga o que você procura e a conversa já abre no WhatsApp com a mensagem pronta.</p>
+  </Cabeca>
+  <section class="faixa montar">
+    <form id="montar">
+      <div class="campo">
+        <label for="c-assunto">Quero saber sobre</label>
+        <select id="c-assunto" name="assunto">
+          <option value="">As aulas em geral</option>
+          {modalidades.map((m) => <option value={m.id}>{m.data.nome}</option>)}
+          <option value="projeto-social">O projeto social</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Quem vai treinar</legend>
+        <label><input type="radio" id="c-quem-eu" name="quem" value="eu" checked /> Eu, maior de 18</label>
+        <label><input type="radio" id="c-quem-menor" name="quem" value="menor" /> Criança ou adolescente, e eu sou responsável</label>
+      </fieldset>
+      <fieldset>
+        <legend>Já treinou antes?</legend>
+        <label><input type="radio" id="c-exp-nao" name="exp" value="nao" checked /> Vai ser a primeira vez</label>
+        <label><input type="radio" id="c-exp-sim" name="exp" value="sim" /> Já treinei</label>
+      </fieldset>
+      <p class="menor">Se você tem menos de 18 anos, peça para quem responde por você mandar a mensagem.</p>
+    </form>
+    <div class="mensagem preta">
+      <h2 id="msg-titulo">Sua mensagem</h2>
+      <output id="msg" for="c-assunto" aria-labelledby="msg-titulo">{inicial}</output>
+      <div class="acoes">
+        <a class="botao" id="enviar" href={whats(inicial)} target="_blank" rel="noopener">Abrir no WhatsApp<span class="so-leitor"> (nova aba)</span></a>
+        <button type="button" id="copiar">Copiar mensagem</button>
+      </div>
+      <p id="retorno" role="status"></p>
+      <p class="fonte">O site não guarda nada do que você marca aqui.</p>
+    </div>
+  </section>
+  <section class="faixa vermelha onde">
+    <h2>Onde fica</h2>
+    <div>
+      <p class="rua titulo">{site.endereco.rua}<br />{site.endereco.bairro}, {site.cidade}</p>
+      <p class="acoes"><a class="botao negro" href={site.endereco.mapa} target="_blank" rel="noopener">Abrir no mapa<span class="so-leitor"> (nova aba)</span></a><a class="link" href={site.instagram} target="_blank" rel="noopener">Instagram {site.arroba}<span class="so-leitor"> (abre em nova aba)</span></a></p>
+      <Pendente rotulo="Confirmar o endereço"><p>É o da grade de setembro. Um anúncio de dezembro fala em Varadouro, e a Nova União ainda lista a escola em Ouro Preto Cohab.</p></Pendente>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('montar') as HTMLFormElement;
+  const msg = document.getElementById('msg')!;
+  const retorno = document.getElementById('retorno')!;
+  const enviar = document.getElementById('enviar') as HTMLAnchorElement;
+  const assunto = document.getElementById('c-assunto') as HTMLSelectElement;
+  const base = enviar.href.split('?')[0];
+
+  const montar = () => {
+    const d = new FormData(form);
+    const id = String(d.get('assunto'));
+    const nome = assunto.selectedOptions[0].text;
+    const menor = d.get('quem') === 'menor';
+    const sobre = id === 'projeto-social' ? 'sobre o projeto social' : id ? `sobre as aulas de ${id === 'mma' ? 'MMA' : nome.toLowerCase()}` : 'sobre as aulas';
+    const partes = [`Oi! Vi o site da TEAM911 e queria saber ${sobre}${menor ? ', para uma criança ou adolescente de quem sou responsável' : ''}.`];
+    partes.push(d.get('exp') === 'nao' ? (menor ? 'Vai ser a primeira vez.' : 'Nunca treinei.') : menor ? 'Já treinou antes.' : 'Já treinei antes.');
+    partes.push(id === 'projeto-social' ? 'Como funciona hoje e como faço para participar?' : 'Quais são os horários e como faço para começar?');
+    msg.textContent = partes.join(' ');
+    retorno.textContent = '';
+    enviar.href = `${base}?text=${encodeURIComponent(msg.textContent)}`;
+  };
+  const escolher = (id: string | null) => { if (id && [...assunto.options].some((o) => o.value === id)) assunto.value = id; montar(); };
+
+  form.addEventListener('input', montar);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.getElementById('copiar')!.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(msg.textContent!);
+      retorno.textContent = 'Mensagem copiada.';
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(msg);
+      const s = getSelection()!; s.removeAllRanges(); s.addRange(r);
+      retorno.textContent = 'O navegador não deixou copiar. O texto está selecionado: copie por aí.';
+    }
+  });
+  // Quem chega pelo botão de uma modalidade já encontra o assunto escolhido
+  escolher(new URLSearchParams(location.search).get('modalidade'));
+  addEventListener('pageshow', montar);
+  document.addEventListener('escolher-modalidade', (e) => escolher((e as CustomEvent).detail));
+</script>
+<style>
+  .montar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,5vw,80px);align-items:start}
+  form{display:grid;gap:32px}
+  fieldset{margin:0;padding:0;border:0}
+  legend,.campo label{padding:0;margin-bottom:10px;font-weight:700;font-size:1.2rem}
+  .campo{display:grid}
+  select{width:100%;min-height:58px;padding:12px 44px 12px 16px;border:2px solid #000;border-radius:0;color:inherit;font:500 1.0625rem/1.3 var(--texto);appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23d90808' stroke-width='2.4'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center/14px}
+  fieldset label{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 16px;border:2px solid #8c8c91;cursor:pointer}
+  fieldset label+label{margin-top:8px}
+  fieldset label:hover{border-color:#000}
+  fieldset label:has(:checked){border-color:#000;background:#000;color:#fff;font-weight:600}
+  fieldset label:has(:focus-visible){outline:3px solid var(--vermelho);outline-offset:3px}
+  input[type=radio]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--vermelho);outline:0}
+  .menor{color:var(--cinza)}
+  .mensagem{position:sticky;top:100px;display:grid;gap:22px;padding:clamp(28px,3.6vw,52px) clamp(24px,3.4vw,48px)}
+  .mensagem h2{font-size:clamp(2.2rem,3.4vw,3rem)}
+  output{display:block;min-height:7.6em;font-size:clamp(1.2rem,1.8vw,1.45rem);line-height:1.5}
+  button{min-height:48px;padding:8px 0;border:0;background:none;color:inherit;font:700 1.0625rem/1.2 var(--texto);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+  #retorno{font-weight:700}
+  #retorno:empty{display:none}
+  .onde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:24px clamp(32px,6vw,96px)}
+  .onde>div{display:grid;gap:28px}
+  .onde h2{font-size:clamp(2.2rem,3.4vw,3rem)}
+  .rua{max-width:none;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.96}
+  .onde .pendente{margin-top:16px}
+  @media (max-width:899px){.montar,.onde{grid-template-columns:minmax(0,1fr)}.mensagem{position:static;margin-inline:calc(var(--lado)*-1);padding:48px var(--lado)}.montar{padding-bottom:0}}
+</style>

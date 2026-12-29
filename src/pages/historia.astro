@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Onde from '../components/Onde.astro';
+import Fonte from '../components/Fonte.astro';
+import Pendente from '../components/Pendente.astro';
+import { visivel } from '../lib/site';
+const marcos = (await getCollection('marcos')).filter(visivel).map((m) => m.data);
+const anos = [...new Set(marcos.map((m) => m.ano))].map((ano) => ({ ano, itens: marcos.filter((m) => m.ano === ano) }));
+---
+<Base titulo="História da COHAB 911 | TEAM911" descricao="De um tatame montado na quadra ao espaço novo de agosto de 2026: a linha do tempo da COHAB 911, a TEAM911 de Olinda, com a fonte de cada fato.">
+  <Cabeca titulo="Da quadra ao espaço novo">
+    <p>Mais de dez anos contados pelo que ficou registrado. Cada passagem traz de onde veio.</p>
+  </Cabeca>
+  <ol class="tempo">
+    {anos.map((a) => (
+      <li class:list={['faixa', { preta: a.ano === '2026' }]}>
+        <h2>{a.ano}</h2>
+        <div>
+          {a.itens.map((m) => (
+            <article>
+              <h3>{m.titulo}</h3>
+              {m.quando && <p class="quando">{m.quando}</p>}
+              <p class="lide">{m.texto}</p>
+              <Fonte href={m.fonte} nome={m.fonteNome!} />
+              {m.pergunta && <Pendente><p>{m.pergunta}</p></Pendente>}
+            </article>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <section class="faixa nomes">
+    <h2>Dois nomes, uma equipe</h2>
+    <div>
+      <p class="lide">COHAB 911 é o nome da publicação mais antiga que encontramos, de 2018, e da rashguard de 2023. No cadastro da Nova União está como Cohab 911 FC. TEAM911 é o nome no perfil de hoje e na coleção no-gi de 2026.</p>
+      <Pendente><p>O que significa o 911? Só a equipe pode contar, e a resposta merece um capítulo.</p></Pendente>
+    </div>
+  </section>
+  <Onde titulo="Faça parte" />
+</Base>
+<style>
+  .tempo>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px clamp(32px,6vw,96px);padding-block:clamp(44px,5.6vw,84px)}
+  .tempo>li:nth-child(even):not(.preta){background:var(--lona)}
+  .tempo h2{position:sticky;top:104px;align-self:start;font-size:clamp(5.4rem,15vw,13rem);line-height:.8}
+  .preta h2{color:#f00000}
+  .tempo>li>div{display:grid;gap:clamp(40px,5vw,68px)}
+  article{display:grid;gap:12px;justify-items:start}
+  h3{font-size:clamp(2.2rem,3.8vw,3.3rem);line-height:.96}
+  .quando{font-weight:700}
+  article .pendente{margin-top:22px}
+  .nomes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(32px,6vw,96px)}
+  .nomes h2{font-size:clamp(2.7rem,5vw,4.4rem)}
+  .nomes>div{display:grid;gap:36px;justify-items:start}
+  @media (max-width:860px){.tempo>li,.nomes{grid-template-columns:minmax(0,1fr)}.tempo h2{position:static}}
+</style>

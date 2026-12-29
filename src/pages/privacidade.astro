@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Pendente from '../components/Pendente.astro';
+import { site } from '../lib/site';
+---
+<Base titulo="Privacidade e uso de imagem | TEAM911" descricao="O que este site faz com seus dados, como tratamos imagens de atletas e alunos e como pedir a remoção de uma foto ou informação.">
+  <Cabeca titulo="Privacidade"><p>Este site não coleta seus dados.</p></Cabeca>
+  <section class="faixa texto">
+    <h2>Dados de quem visita</h2>
+    <p>Não há cadastro, formulário que envie dados, cookies de rastreamento nem ferramentas de análise de audiência. A mensagem da página de contato é montada no seu próprio aparelho. Ela só chega à equipe se você abrir o WhatsApp e enviar.</p>
+    <p>A empresa que hospeda o site pode registrar dados técnicos de acesso, como endereço IP, por segurança.</p>
+    <h2>Links para fora</h2>
+    <p>Alguns links levam ao WhatsApp, ao Instagram, ao Google Maps, à IBJJF e à Nova União. Lá valem as regras de cada um.</p>
+    <h2>Imagem e nome de pessoas</h2>
+    <p>Foto de pessoa só entra com autorização. Nome e resultado vêm de fonte pública, com o link ao lado, ou de quem autorizou aparecer. No caso de menores de 18 anos, a autorização é de quem responde por eles. Não publicamos nome completo, escola, endereço nem rotina de criança ou adolescente.</p>
+    <h2>Pedir remoção ou correção</h2>
+    <p>Se você aparece aqui e quer sair, ou encontrou uma informação errada, escreva para a equipe no <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.arroba}</a> dizendo qual página e o que deve mudar.</p>
+    <Pendente><p>Nome do responsável pelos dados e um e-mail para esses pedidos. Se o site ganhar formulário, atendimento automático ou medição de audiência, esta página precisa ser revista antes.</p></Pendente>
+  </section>
+</Base>
+<style>.texto{display:grid;gap:18px;justify-items:start}.texto h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-top:28px}.texto h2:first-child{margin-top:0}.texto .pendente{margin-top:28px}</style>

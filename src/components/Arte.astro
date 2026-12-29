@@ -1,0 +1,19 @@
+---
+/** Imagem responsiva com versão opcional para celular. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; larguras?: number[]; sizes?: string; celular?: ImageMetadata; corte?: string; prioridade?: boolean; class?: string; qualidade?: number }
+const { src, alt, larguras = [520, 900, 1400], sizes = '100vw', celular, corte = '(max-width: 760px)', prioridade = false, class: classe, qualidade = 76 } = Astro.props;
+const conjunto = async (i: ImageMetadata, ws: number[]) => {
+  const w = [...new Set(ws.map((x) => Math.min(x, i.width)))];
+  const v = await Promise.all(w.map((x) => getImage({ src: i, width: x, format: 'webp', quality: qualidade })));
+  return { set: v.map((g, k) => `${g.src} ${w[k]}w`).join(', '), src: v[Math.min(1, v.length - 1)].src };
+};
+const a = await conjunto(src, larguras);
+const b = celular && (await conjunto(celular, [480, 780, 1080]));
+---
+<picture class={classe}>
+  {b && <source media={corte} srcset={b.set} sizes="100vw" width={celular!.width} height={celular!.height} />}
+  <img src={a.src} srcset={a.set} sizes={sizes} width={src.width} height={src.height} alt={alt} loading={prioridade ? 'eager' : 'lazy'} decoding="async" fetchpriority={prioridade ? 'high' : undefined} />
+</picture>
+<style>source{display:none}</style>

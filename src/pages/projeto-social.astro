@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Onde from '../components/Onde.astro';
+import Fonte from '../components/Fonte.astro';
+import Pendente from '../components/Pendente.astro';
+import Arte from '../components/Arte.astro';
+import { PREVIA } from '../lib/site';
+import faixas from '../imagens/faixas.webp';
+const perguntas = [
+  ['Quem pode participar', 'Idades, bairro, critérios e número de vagas.'],
+  ['Quando e onde', 'Dias, horários e local das aulas do projeto.'],
+  ['Quanto custa', 'Se é gratuito, se há contribuição e quem banca.'],
+  ['Como apoiar', 'O que ajuda de verdade: kimono, dinheiro, trabalho voluntário, parceria.'],
+  ['O que já mudou', 'Resultados que a equipe possa comprovar, sem expor criança nenhuma.'],
+];
+---
+<Base titulo="Projeto social da COHAB 911 em Olinda | TEAM911" descricao="O projeto social ligado à COHAB 911, em Olinda, liderado por Eldeson Santino: o que está documentado e como falar com a equipe para participar ou apoiar.">
+  <Cabeca titulo="Jiu-jitsu transforma vidas">
+    <p>A frase é da equipe. O projeto social faz parte dessa história.</p>
+  </Cabeca>
+  <section class="faixa duas">
+    <div class="corpo">
+      <h2>Uma camisa que virou apoio</h2>
+      <p class="lide">Em dezembro de 2023, a MXA Sports lançou com a Cohab 911 uma rashguard em edição limitada. A marca avisou no anúncio: quem comprava ajudava o projeto social liderado por Eldeson Santino, o Cirilo.</p>
+      <Fonte href="https://www.instagram.com/reel/C1MphvEO6kn/" nome="Instagram da MXA Sports" />
+      <p>Esse registro é de 2023. Para saber como o projeto funciona hoje, para participar ou apoiar, fale direto com a equipe.</p>
+      <a class="botao" href="/contato/?modalidade=projeto-social" data-modalidade="projeto-social">Perguntar sobre o projeto</a>
+    </div>
+    <Arte class="img" src={faixas} alt="Cinco faixas de jiu-jitsu infantil enroladas em fila: branca, cinza, amarela, laranja e verde" larguras={[640, 1100, 1600]} sizes="(max-width: 860px) 100vw, 55vw" />
+  </section>
+  {PREVIA && (
+    <section class="faixa lona so-previa">
+      <div class="cabeca"><h2>Como funciona hoje</h2></div>
+      <Pendente rotulo="A equipe precisa responder"><dl>{perguntas.map(([t, d]) => <div><dt class="titulo">{t}</dt><dd>{d}</dd></div>)}</dl></Pendente>
+    </section>
+  )}
+  <section class="faixa preta cuidado">
+    <h2>Criança não é vitrine</h2>
+    <p class="lide">Este site não publica foto, nome completo, escola ou rotina de aluno menor de idade sem autorização de quem responde por ele. Se você viu algo que deveria sair daqui, <a href="/privacidade/">peça a remoção</a>.</p>
+  </section>
+  <Onde titulo="Chega junto" mensagem="Oi! Vi o site da TEAM911 e queria saber sobre o projeto social." />
+</Base>
+<style>
+  .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(32px,5vw,80px);align-items:center}
+  .corpo{display:grid;gap:20px;justify-items:start}
+  h2{font-size:clamp(2.7rem,5vw,4.4rem)}
+  .duas :global(.img img){width:100%;aspect-ratio:16/9;object-fit:cover}
+  dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 40px;margin:12px 0 0}
+  dt{font-size:1.8rem}
+  dd{margin:8px 0 0}
+  .cuidado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px clamp(32px,6vw,96px)}
+  @media (max-width:860px){.duas,.cuidado{grid-template-columns:minmax(0,1fr)}}
+</style>

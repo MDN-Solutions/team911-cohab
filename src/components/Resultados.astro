@@ -1,0 +1,31 @@
+---
+import { dataPt } from '../lib/site';
+interface R { colocacao: number; categoria: string; evento: string; data?: string; publicadoEm?: string; fonte: string; entidade?: string; origem: string }
+interface Props { itens: R[]; quem: string }
+const { itens, quem } = Astro.props;
+---
+<table>
+  <caption class="so-leitor">Resultados de {quem}</caption>
+  <thead class="so-leitor"><tr><th scope="col">Colocação</th><th scope="col">Categoria e evento</th><th scope="col">Data e fonte</th></tr></thead>
+  <tbody>
+    {itens.map((r) => (
+      <tr>
+        <td class="titulo">{r.colocacao}º</td>
+        <th scope="row"><b>{r.categoria}</b><span>{r.evento}</span></th>
+        <td class="onde"><span>{dataPt((r.data ?? r.publicadoEm)!)}</span><a href={r.fonte} target="_blank" rel="noopener">{r.origem === 'oficial' ? `Resultado na ${r.entidade}` : 'Publicação'}<span class="so-leitor">: {r.evento}, {r.categoria} (abre em nova aba)</span></a></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  table{width:100%;border-collapse:collapse}
+  tr{border-top:1px solid #808085}
+  tbody tr:last-child{border-bottom:1px solid #808085}
+  td,th{padding:14px 0;text-align:left;vertical-align:middle;font-weight:400}
+  td.titulo{width:clamp(4.4rem,8vw,7rem);font-size:clamp(2.8rem,5vw,4rem);line-height:1}
+  th b,th span,.onde span,.onde a{display:block}
+  th b{font-size:1.15rem}
+  .onde{text-align:right}
+  .onde a{padding-block:4px;font-weight:600}
+  @media (max-width:600px){tr{display:grid;grid-template-columns:4.4rem 1fr;padding:12px 0}td,th{padding:0}.titulo{grid-row:1/3}.onde{text-align:left}}
+</style>

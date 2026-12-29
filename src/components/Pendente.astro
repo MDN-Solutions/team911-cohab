@@ -1,0 +1,6 @@
+---
+import { PREVIA } from '../lib/site';
+interface Props { rotulo?: string; class?: string }
+const { rotulo = 'A confirmar', class: classe } = Astro.props;
+---
+{PREVIA && <div class:list={['pendente', classe]}><p class="etiqueta">{rotulo}</p><slot /></div>}

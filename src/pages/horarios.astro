@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Grade from '../components/Grade.astro';
+import Onde from '../components/Onde.astro';
+import Fonte from '../components/Fonte.astro';
+import Pendente from '../components/Pendente.astro';
+import { site, dataPt } from '../lib/site';
+const duvidas = [
+  ['Nunca treinei. Por onde começo?', 'No jiu-jitsu, a turma de iniciantes é segunda e quarta, às 19h50. Nas outras lutas, pergunte no WhatsApp qual dia é melhor para a primeira aula.'],
+  ['O que é aula livre?', 'É o treino de jiu-jitsu das 6h30, na segunda, na quarta e na sexta. Pergunte à equipe se ele serve para quem está começando.'],
+  ['O que é open mat?', 'Tatame aberto: em vez de aula guiada, o tempo é para treinar e lutar com os colegas. Na sexta tem um para crianças e adolescentes, às 18h, e um geral, às 21h.'],
+];
+---
+<Base titulo="Horários das aulas | TEAM911 em Guadalupe, Olinda" descricao="A grade da TEAM911 de segunda a sexta: jiu-jitsu infantil e adulto, no-gi, boxe, muay thai, judô, wrestling e MMA, em Guadalupe, Olinda.">
+  <Cabeca titulo="A semana no tatame">
+    <p>De segunda a sexta. A grade foi publicada pela equipe em {dataPt(site.grade.publicadaEm)}. Feriado e recesso podem mudar a agenda: confirme no WhatsApp antes de sair de casa.</p>
+  </Cabeca>
+  <section class="faixa lona">
+    <h2 class="so-leitor">Grade da semana</h2>
+    <Grade />
+    <div class="abaixo"><Fonte href={site.grade.fonte} nome="grade no Instagram da TEAM911" /><Pendente rotulo="Confirmar com a equipe"><p>A grade é de setembro. Ainda vale igual? A turma de capoeira anunciada em dezembro não está nela.</p></Pendente></div>
+  </section>
+  <section class="faixa duvidas">
+    <h2>Antes da primeira aula</h2>
+    <dl>{duvidas.map(([p, r]) => <div><dt>{p}</dt><dd>{r}</dd></div>)}</dl>
+  </section>
+  <Onde mensagem="Oi! Vi a grade no site da TEAM911 e queria confirmar o horário das aulas." />
+</Base>
+<style>
+  .abaixo{display:grid;gap:34px;margin-top:32px}
+  .duvidas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px clamp(32px,6vw,96px)}
+  h2{font-size:clamp(2.7rem,5vw,4.4rem)}
+  dl{margin:0}
+  dl>div{padding:20px 0;border-top:1px solid #000}
+  dt{font-weight:700;font-size:1.25rem}
+  dd{margin:8px 0 0;max-width:62ch}
+  @media (max-width:860px){.duvidas{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,45 @@
+---
+/** Lista de validação: só é gerada na prévia. No site público esta página não existe. */
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import grupos from '../conteudo/validacao.json';
+import { PREVIA } from '../lib/site';
+export function getStaticPaths() {
+  return process.env.PREVIA === '1' ? [{ params: { previa: 'validacao' } }] : [];
+}
+let n = 0;
+const lista = grupos.map((g) => ({ ...g, itens: g.itens.map((i) => ({ ...i, n: ++n })) }));
+const texto = lista.map((g) => `*${g.grupo}*\n${g.itens.map((i) => `${i.n}. ${i.q}`).join('\n')}`).join('\n\n');
+---
+<Base titulo="O que falta confirmar | Prévia TEAM911" descricao="Perguntas para a administração da COHAB 911 antes de publicar o site." indexar={false}>
+  <Cabeca titulo="O que falta confirmar">
+    <p>São {n} perguntas para a administração. As primeiras valem para o que já está no site. As outras completam a história.</p>
+    <p class="acoes"><button class="botao" type="button" id="copiar-perguntas">Copiar perguntas</button><span id="copiou" role="status"></span></p>
+  </Cabeca>
+  <textarea id="perguntas-texto" class="so-leitor" tabindex="-1" aria-hidden="true" readonly set:text={texto}></textarea>
+  {lista.map((g, i) => (
+    <section class:list={['faixa', { lona: i % 2 }]}>
+      <h2>{g.grupo}</h2>
+      <ol start={g.itens[0].n}>
+        {g.itens.map((it) => <li value={it.n}><p class="lide"><b>{it.q}</b></p><p class="fonte">{it.por}</p></li>)}
+      </ol>
+    </section>
+  ))}
+</Base>
+<script>
+  const b = document.getElementById('copiar-perguntas'), t = document.getElementById('perguntas-texto') as HTMLTextAreaElement, s = document.getElementById('copiou')!;
+  b?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(t.value); s.textContent = 'Perguntas copiadas.'; }
+    catch { s.textContent = 'O navegador não deixou copiar. Selecione as perguntas abaixo.'; }
+  });
+</script>
+<style>
+  section.faixa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px clamp(32px,6vw,96px);padding-block:clamp(48px,6vw,88px)}
+  h2{font-size:clamp(2rem,3.8vw,3rem)}
+  ol{list-style:decimal;padding-left:1.8em}
+  ol li{padding:16px 0 16px 6px;border-top:1px solid #000}
+  ol li::marker{font-weight:800}
+  li p+p{margin-top:4px}
+  #copiou{font-weight:700}
+  @media (max-width:899px){section.faixa{grid-template-columns:minmax(0,1fr)}}
+</style>

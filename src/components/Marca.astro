@@ -1,0 +1,10 @@
+---
+/** Logo da equipe, vetorizado a partir da foto do perfil. Trocar pelo arquivo original quando chegar. */
+interface Props { class?: string; circulo?: boolean; titulo?: string; preto?: string; vermelho?: string }
+const { class: classe, circulo = true, titulo, preto = '#000', vermelho = '#f00000' } = Astro.props;
+---
+<svg class={classe} viewBox={circulo ? '320 1 818 818' : '460 241 540 451'} role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'}>
+  {circulo && <><circle cx="729" cy="410" r="409" fill="#fff" /><circle cx="729" cy="410" r="370.5" fill="none" stroke="#000" stroke-width="27" /><circle cx="729" cy="410" r="323.5" fill="none" stroke="#000" stroke-width="12" /></>}
+  <path fill={preto} d="M460 241H1000L973 288H552L610 371H767L741 418H645L745 555H688Z" />
+  <path fill={vermelho} d="M523 433H968L941 480H608L730 656H781V692H709Z" />
+</svg>

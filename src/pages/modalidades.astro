@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import ordem from '../conteudo/modalidades.json';
+import Base from '../layouts/Base.astro';
+import Cabeca from '../components/Cabeca.astro';
+import Onde from '../components/Onde.astro';
+import Pendente from '../components/Pendente.astro';
+import { visivel, naOrdem, encontros, caixaBaixa, dataPt, site } from '../lib/site';
+const turmas = (await getCollection('turmas')).filter(visivel).map((t) => t.data);
+const lista = (await getCollection('modalidades')).sort(naOrdem(ordem)).map((m) => ({ id: m.id, ...m.data, aulas: encontros(turmas.filter((t) => t.modalidade === m.id)) }));
+---
+<Base titulo="Modalidades: jiu-jitsu, no-gi, boxe, muay thai e mais | TEAM911" descricao="O que se treina na TEAM911, em Olinda: jiu-jitsu, no-gi, boxe, muay thai, judô, wrestling e MMA. O que é cada luta, os dias e os horários.">
+  <Cabeca titulo="Em pé e no chão">
+    <p>Sete jeitos de treinar na mesma academia. Ache o seu, veja o dia e chame a equipe.</p>
+  </Cabeca>
+  {lista.map((m) => (
+    <section class="faixa luta" id={m.id}>
+      <h2>{m.nome}</h2>
+      <div class="corpo">
+        <p class="lide">{m.texto}</p>
+        <a class="botao" href={`/contato/?modalidade=${m.id}`} data-modalidade={m.id}>Perguntar sobre {caixaBaixa(m.nome)}</a>
+        {m.pergunta && <Pendente><p>{m.pergunta}</p></Pendente>}
+      </div>
+      <ul class="aulas">
+        {m.aulas.map((a) => <li><b>{a.quando[0].toUpperCase() + a.quando.slice(1)}</b>{(a.turma || a.de) && <span>{a.turma}{a.de && `, ${a.de} a ${a.ate} anos`}</span>}</li>)}
+      </ul>
+    </section>
+  ))}
+  <section class="faixa nota"><p class="fonte">Dias e horários da grade que a equipe publicou em {dataPt(site.grade.publicadaEm)}. <a href="/horarios/">Ver a semana inteira</a></p></section>
+  <Onde />
+</Base>
+<style>
+  .luta{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.95fr);gap:24px clamp(28px,4vw,64px);padding-block:clamp(44px,5.4vw,80px)}
+  .luta:nth-of-type(odd){background:var(--lona)}
+  h2{font-size:clamp(3.6rem,6.4vw,6rem);line-height:.86}
+  .corpo{display:grid;gap:26px;justify-items:start;align-content:start}
+  .corpo .pendente{margin-top:14px}
+  .aulas li{padding:12px 0;border-top:1px solid #000}
+  .aulas li:last-child{border-bottom:1px solid #000}
+  .aulas b,.aulas span{display:block}
+  .aulas span{color:var(--cinza)}
+  .nota{padding-block:28px}
+  @media (max-width:1000px){.luta{grid-template-columns:minmax(0,1fr)}}
+</style>

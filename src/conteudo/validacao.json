@@ -1,0 +1,90 @@
+[
+  {
+    "grupo": "Confirmar antes de publicar",
+    "itens": [
+      {
+        "q": "A grade publicada em 6 de setembro de 2026 continua valendo, com os mesmos horários?",
+        "por": "O site copia a arte fixada no perfil, de segunda a sexta."
+      },
+      {
+        "q": "O endereço é Avenida Joaquim Nabuco, 1386, Guadalupe?",
+        "por": "É o da arte da grade. O anúncio de muay thai diz Varadouro, e o cadastro da Nova União ainda mostra Ouro Preto Cohab."
+      },
+      {
+        "q": "O WhatsApp (81) 99302-2709 é o de atendimento? Quem responde?",
+        "por": "É o número da arte da grade. Todos os botões do site abrem essa conversa."
+      },
+      {
+        "q": "Pode mandar o logo original em vetor?",
+        "por": "O do site foi redesenhado por cima da foto do perfil, que tem 150 pixels."
+      },
+      {
+        "q": "Quais fotos podem ser usadas, com autorização de quem aparece? Para menores, com autorização do responsável.",
+        "por": "O site usa ilustrações 3D no lugar. A foto do espaço vazio e a da turma na quadra são as mais importantes."
+      },
+      {
+        "q": "A turma de capoeira anunciada em dezembro é fixa? Que dia e hora?",
+        "por": "Não está na grade, então não aparece no site."
+      }
+    ]
+  },
+  {
+    "grupo": "A história",
+    "itens": [
+      {
+        "q": "Quem começou a Cohab 911, em 2015? Como essa pessoa quer ser apresentada?",
+        "por": "Nenhuma fonte pública responde."
+      },
+      {
+        "q": "O que significa o 911?",
+        "por": "Nenhuma fonte pública responde."
+      },
+      {
+        "q": "Em que quadra e bairro ficava o primeiro tatame?",
+        "por": "Eldeson cita a quadra e publica uma foto no post da inauguração."
+      },
+      {
+        "q": "Quando e como a equipe passou da GF Team para a Nova União?",
+        "por": "Posts de 2019 e 2020 marcam a GF Team."
+      }
+    ]
+  },
+  {
+    "grupo": "Pessoas e resultados",
+    "itens": [
+      {
+        "q": "Eldeson: cargo, desde quando está na equipe, graduação atual, biografia aprovada e foto.",
+        "por": "O site usa só fontes públicas."
+      },
+      {
+        "q": "Como foi o World Pro 2026, em Abu Dhabi?",
+        "por": "Só encontramos o anúncio da participação."
+      },
+      {
+        "q": "Quem é o atleta do ouro no Open Surubim, em setembro de 2026?",
+        "por": "A publicação não identifica com segurança."
+      },
+      {
+        "q": "Existe algum título oficial da equipe, e não de uma pessoa?",
+        "por": "Tudo o que encontramos é individual."
+      }
+    ]
+  },
+  {
+    "grupo": "Projeto social e comercial",
+    "itens": [
+      {
+        "q": "O projeto social está ativo? Para que idades, em que dias, com quantas vagas e a que custo?",
+        "por": "O registro público é de dezembro de 2023."
+      },
+      {
+        "q": "Como quem quer ajudar pode apoiar?",
+        "por": "Sem resposta, o site só orienta a falar com a equipe."
+      },
+      {
+        "q": "Preços, matrícula e aula experimental: o que pode ser publicado?",
+        "por": "O site não cita valor nem promete aula grátis."
+      }
+    ]
+  }
+]

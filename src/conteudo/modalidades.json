@@ -1,0 +1,45 @@
+[
+  {
+    "id": "jiu-jitsu",
+    "nome": "Jiu-jitsu",
+    "resumo": "Todo dia da semana, dos 3 anos ao avançado.",
+    "texto": "É a modalidade que mais ocupa a grade. Quem treina aprende a cair, controlar com alavanca e posição e finalizar sem depender de força bruta. Tem turma por idade, turma de iniciantes, turma avançada e tatame aberto na sexta."
+  },
+  {
+    "id": "nogi",
+    "nome": "No-gi",
+    "resumo": "Jiu-jitsu sem kimono.",
+    "texto": "O mesmo jogo, sem pano para segurar. Fica mais rápido, mais escorregadio e pede outra pegada. Treina-se de rashguard e bermuda."
+  },
+  {
+    "id": "boxe",
+    "nome": "Boxe",
+    "resumo": "Soco, esquiva e jogo de pernas.",
+    "texto": "Guarda, distância, ritmo e pernas. Poucos golpes e um mundo de detalhes, treinados na sombra, na manopla e no saco."
+  },
+  {
+    "id": "muay-thai",
+    "nome": "Muay thai",
+    "resumo": "Punho, cotovelo, joelho e canela.",
+    "texto": "A arte das oito armas soma chute, joelhada, cotovelada e clinch, a luta agarrada em pé.",
+    "pergunta": "O anúncio de dezembro fala em aula experimental. Continua valendo?"
+  },
+  {
+    "id": "judo",
+    "nome": "Judô",
+    "resumo": "Desequilibrar, projetar, imobilizar.",
+    "texto": "A primeira lição é cair bem. Depois vêm a pegada no kimono, o desequilíbrio e a projeção."
+  },
+  {
+    "id": "wrestling",
+    "nome": "Wrestling",
+    "resumo": "Derrubar e não ser derrubado.",
+    "texto": "A luta olímpica: entradas nas pernas, quedas, giros e controle. Dá base para quem também treina jiu-jitsu ou MMA."
+  },
+  {
+    "id": "mma",
+    "nome": "MMA",
+    "resumo": "Todas as distâncias na mesma luta.",
+    "texto": "Junta trocação em pé, queda e chão, e ensina a passar de uma distância para a outra."
+  }
+]

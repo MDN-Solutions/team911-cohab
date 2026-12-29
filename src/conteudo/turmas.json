@@ -1,0 +1,266 @@
+[
+  {
+    "id": "segunda-0630",
+    "dia": "segunda",
+    "inicio": "06:30",
+    "modalidade": "jiu-jitsu",
+    "turma": "Aula livre",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quarta-0630",
+    "dia": "quarta",
+    "inicio": "06:30",
+    "modalidade": "jiu-jitsu",
+    "turma": "Aula livre",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "sexta-0630",
+    "dia": "sexta",
+    "inicio": "06:30",
+    "modalidade": "jiu-jitsu",
+    "turma": "Aula livre",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "segunda-1800",
+    "dia": "segunda",
+    "inicio": "18:00",
+    "modalidade": "jiu-jitsu",
+    "turma": "Juvenil",
+    "de": 12,
+    "ate": 17,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quarta-1800",
+    "dia": "quarta",
+    "inicio": "18:00",
+    "modalidade": "jiu-jitsu",
+    "turma": "Juvenil",
+    "de": 12,
+    "ate": 17,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "segunda-1850",
+    "dia": "segunda",
+    "inicio": "18:50",
+    "modalidade": "muay-thai",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quarta-1850",
+    "dia": "quarta",
+    "inicio": "18:50",
+    "modalidade": "muay-thai",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "segunda-1950",
+    "dia": "segunda",
+    "inicio": "19:50",
+    "modalidade": "jiu-jitsu",
+    "turma": "Iniciantes",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quarta-1950",
+    "dia": "quarta",
+    "inicio": "19:50",
+    "modalidade": "jiu-jitsu",
+    "turma": "Iniciantes",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "segunda-2050",
+    "dia": "segunda",
+    "inicio": "20:50",
+    "modalidade": "jiu-jitsu",
+    "turma": "Avançado",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quarta-2050",
+    "dia": "quarta",
+    "inicio": "20:50",
+    "modalidade": "jiu-jitsu",
+    "turma": "Avançado",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "terca-1730",
+    "dia": "terca",
+    "inicio": "17:30",
+    "modalidade": "jiu-jitsu",
+    "turma": "Ninja",
+    "de": 3,
+    "ate": 6,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quinta-1730",
+    "dia": "quinta",
+    "inicio": "17:30",
+    "modalidade": "jiu-jitsu",
+    "turma": "Ninja",
+    "de": 3,
+    "ate": 6,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "terca-1815",
+    "dia": "terca",
+    "inicio": "18:15",
+    "modalidade": "jiu-jitsu",
+    "turma": "Kids",
+    "de": 7,
+    "ate": 11,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quinta-1815",
+    "dia": "quinta",
+    "inicio": "18:15",
+    "modalidade": "jiu-jitsu",
+    "turma": "Kids",
+    "de": 7,
+    "ate": 11,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "terca-1900",
+    "dia": "terca",
+    "inicio": "19:00",
+    "modalidade": "boxe",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quinta-1900",
+    "dia": "quinta",
+    "inicio": "19:00",
+    "modalidade": "boxe",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "terca-2000",
+    "dia": "terca",
+    "inicio": "20:00",
+    "modalidade": "judo",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quinta-2000",
+    "dia": "quinta",
+    "inicio": "20:00",
+    "modalidade": "wrestling",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "terca-2100",
+    "dia": "terca",
+    "inicio": "21:00",
+    "modalidade": "nogi",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "quinta-2100",
+    "dia": "quinta",
+    "inicio": "21:00",
+    "modalidade": "nogi",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "sexta-1800",
+    "dia": "sexta",
+    "inicio": "18:00",
+    "modalidade": "jiu-jitsu",
+    "turma": "Open mat kids",
+    "de": 3,
+    "ate": 17,
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "sexta-1900",
+    "dia": "sexta",
+    "inicio": "19:00",
+    "modalidade": "mma",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "sexta-2000",
+    "dia": "sexta",
+    "inicio": "20:00",
+    "modalidade": "judo",
+    "turma": "",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  },
+  {
+    "id": "sexta-2100",
+    "dia": "sexta",
+    "inicio": "21:00",
+    "modalidade": "jiu-jitsu",
+    "turma": "Open mat geral",
+    "status": "publicado",
+    "publicadaEm": "2026-09-06",
+    "fonte": "https://www.instagram.com/p/Dc9faOCyczG/"
+  }
+]
